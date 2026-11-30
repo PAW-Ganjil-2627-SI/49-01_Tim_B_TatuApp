@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\TopikController;
 use App\Http\Controllers\DosenController;
+use App\Http\Controllers\TemaController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -20,6 +21,7 @@ Route::middleware('guest')->group(function () {
 
 // Sudah login (Admin & User)
 Route::middleware('auth')->group(function () {
+    Route::resource('mahasiswa', TemaController::class)->except(['show']);
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Hak akses khusus ADMIN (Create, Edit, Delete Topik & Dosen)
