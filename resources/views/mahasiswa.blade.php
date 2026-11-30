@@ -1,6 +1,6 @@
-@extends('layouts.php')
+@extends('layouts.app')
 
-@section('title', 'Beranda - BIDUT Data Mahasiswa TA')
+@section('title', 'Beranda - TATU Data Mahasiswa TA')
 
 @push('styles')
 <style>

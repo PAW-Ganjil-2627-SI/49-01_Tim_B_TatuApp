@@ -1,4 +1,4 @@
-@extends('layouts.php')
+@extends('layouts.app')
 
 @section('title', ($is_edit ? 'Edit' : 'Tambah') . ' Data Mahasiswa')
 
