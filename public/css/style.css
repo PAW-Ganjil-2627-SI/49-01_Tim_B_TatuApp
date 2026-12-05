@@ -6,11 +6,8 @@
 }
 
 body {
-    display: block;
-    /* Diubah dari flex ke block agar tidak menyamping */
     min-height: 100vh;
-    background-color: #f4f6f9;
-    padding: 28px;
+    background-color: #fcf8fa;
     color: #333333;
 }
 
@@ -60,7 +57,7 @@ input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #9b221a;
+    border-color: #8a1e50;
 }
 
 .button {
@@ -108,18 +105,22 @@ th {
     font-weight: 700;
     padding: 14px 16px;
     border-bottom: 1px solid #eeeeee;
-    border-left: none;
-    border-right: none;
     white-space: nowrap;
 }
 
 td {
     padding: 14px 16px;
     border-bottom: 1px solid #eeeeee;
-    border-left: none;
-    border-right: none;
     color: #444444;
     vertical-align: middle;
+}
+
+/* Kolom Aksi dibuat tidak terpotong & punya ruang cukup */
+th:last-child,
+td:last-child {
+    width: 165px;
+    white-space: nowrap;
+    text-align: center;
 }
 
 tbody tr:hover {
@@ -131,31 +132,39 @@ tbody tr:hover {
     color: #222222;
 }
 
-/* Tombol Edit & Hapus sejajar rapi */
+/* Tombol Edit & Hapus sejajar rapi dan ukuran seragam */
 .buttonedit {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
     background-color: #ffc107;
     color: #212529;
-    border-radius: 5px;
-    padding: 6px 12px;
+    border-radius: 6px;
+    padding: 7px 12px;
     border: none;
     cursor: pointer;
     text-decoration: none;
     font-size: 12px;
     font-weight: 600;
-    margin-right: 4px;
+    margin-right: 6px;
+    vertical-align: middle;
 }
 
 .buttonhapus {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
     background-color: #dc3545;
     color: #ffffff;
-    border-radius: 5px;
-    padding: 6px 12px;
+    border-radius: 6px;
+    padding: 7px 12px;
     border: none;
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
+    vertical-align: middle;
 }
 
 .buttonedit:hover,
@@ -163,10 +172,11 @@ tbody tr:hover {
     opacity: 0.9;
 }
 
-/* Supaya form Hapus tidak turun ke baris baru */
+/* Supaya form Hapus tetap sejajar di samping Edit */
 td form {
     display: inline-block;
     margin: 0;
+    vertical-align: middle;
 }
 
 /* Tombol Cari */

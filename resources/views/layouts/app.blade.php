@@ -14,6 +14,8 @@
             background: linear-gradient(180deg, #8a1e50 0%, #68143b 100%);
             color: #fff;
             position: fixed;
+            top: 0;
+            left: 0;
             height: 100%;
             z-index: 1002;
             box-shadow: 2px 0 8px rgba(138, 30, 80, 0.15);
@@ -44,24 +46,24 @@
         }
         .sidebar ul li a i { margin-right: 12px; width: 20px; text-align: center; }
         .topbar {
-            position: fixed;
-            left: 250px;
-            right: 0;
-            top: 0;
-            height: 64px;
-            background: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 28px;
+            position: fixed !important;
+            left: 250px !important;
+            right: 0 !important;
+            top: 0 !important;
+            height: 64px !important;
+            background: #fff !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            padding: 0 36px !important;
             box-shadow: 0 2px 6px rgba(138, 30, 80, 0.08);
             z-index: 1001;
         }
-        .topbar h1 { font-size: 17px; color: #8a1e50; font-weight: 600; margin: 0; }
+        .topbar h1 { font-size: 17px; color: #8a1e50; font-weight: 600; margin: 0 !important; }
         .main-content {
             margin-left: 250px;
             margin-top: 64px;
-            padding: 28px;
+            padding: 28px 36px;
             flex: 1;
             min-width: 0;
         }
@@ -71,7 +73,7 @@
         @media (max-width: 768px) {
             body { flex-direction: column; }
             .sidebar { position: static; width: 100%; height: auto; }
-            .topbar { position: static; left: 0; height: auto; padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
+            .topbar { position: static !important; left: 0 !important; height: auto !important; padding: 14px 16px !important; flex-wrap: wrap; gap: 10px; }
             .main-content { margin-left: 0; margin-top: 0; padding: 16px; }
         }
     </style>
