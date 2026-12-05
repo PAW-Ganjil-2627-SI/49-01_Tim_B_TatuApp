@@ -22,7 +22,11 @@
 <div class="card">
     <div class="header-section">
         <h2>Daftar Mahasiswa Peserta TA</h2>
-        <a href="{{ route('mahasiswa.create') }}" class="btn btn-tambah">+ Tambah Mahasiswa</a>
+        
+        {{-- Tombol Tambah HANYA untuk Admin --}}
+        @if(auth()->check() && auth()->user()->role === 'admin')
+            <a href="{{ route('mahasiswa.create') }}" class="btn btn-tambah">+ Tambah Mahasiswa</a>
+        @endif
     </div>
 
     <div class="table-responsive">
@@ -38,7 +42,10 @@
                     <th>SKS Lulus</th>
                     <th>Judul TA</th>
                     <th>Status</th>
-                    <th>Aksi</th>
+                    {{-- Kolom Aksi HANYA untuk Admin --}}
+                    @if(auth()->check() && auth()->user()->role === 'admin')
+                        <th>Aksi</th>
+                    @endif
                 </tr>
             </thead>
             <tbody>
@@ -53,19 +60,28 @@
                         <td>{{ $row->sks_lulus }}</td>
                         <td>{{ $row->judul_ta }}</td>
                         <td>{{ ucfirst($row->status) }}</td>
-                        <td style="white-space: nowrap;">
-                            <a href="{{ route('mahasiswa.edit', $row->id) }}" class="btn btn-edit">Edit</a>
-                            <form action="{{ route('mahasiswa.destroy', $row->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-hapus">Hapus</button>
-                            </form>
-                        </td>
+                        
+                        {{-- Tombol Edit & Hapus HANYA untuk Admin --}}
+                        @if(auth()->check() && auth()->user()->role === 'admin')
+                            <td style="white-space: nowrap;">
+                                <a href="{{ route('mahasiswa.edit', $row->id) }}" class="btn btn-edit">Edit</a>
+                                <form action="{{ route('mahasiswa.destroy', $row->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus data ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-hapus">Hapus</button>
+                                </form>
+                            </td>
+                        @endif
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="10" style="text-align: center; color: #777;">
-                            Belum ada data di database. Klik tombol <b>+ Tambah Mahasiswa</b> di atas.
+                        {{-- Colspan menyesuaikan: 10 jika admin, 9 jika user biasa --}}
+                        <td colspan="{{ auth()->check() && auth()->user()->role === 'admin' ? 10 : 9 }}" style="text-align: center; color: #777;">
+                            @if(auth()->check() && auth()->user()->role === 'admin')
+                                Belum ada data di database. Klik tombol <b>+ Tambah Mahasiswa</b> di atas.
+                            @else
+                                Belum ada data di database.
+                            @endif
                         </td>
                     </tr>
                 @endforelse
